@@ -1,633 +1,474 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>OceanX | Container Shipping</title>
+<title>OceanX | Global Container Shipping</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
 
-        body {
-            background: #f4f7fb;
-            color: #172554;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
 
-        /* NAVBAR */
+body {
+    background: #111;
+    color: white;
+}
 
-        header {
-            background: #071a36;
-            color: white;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+/* NAVBAR */
 
-        .logo {
-            font-size: 27px;
-            font-weight: bold;
-            color: #38bdf8;
-        }
+header {
+    background: #171717;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e50914;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 25px;
-            font-size: 15px;
-        }
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff2525;
+}
 
-        nav a:hover {
-            color: #38bdf8;
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
 
-        /* HERO SECTION */
+nav a:hover {
+    color: #ff2525;
+}
 
-        .hero {
-            min-height: 550px;
-            background:
-                linear-gradient(rgba(4, 20, 45, 0.8),
-                rgba(4, 20, 45, 0.8)),
-                url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1600&q=80");
+/* HERO SECTION */
 
-            background-size: cover;
-            background-position: center;
+.hero {
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
 
-            display: flex;
-            align-items: center;
-            padding: 60px 8%;
-            color: white;
-        }
+    background:
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.8)),
+    url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=1600');
 
-        .hero-content {
-            max-width: 700px;
-        }
+    background-size: cover;
+    background-position: center;
+}
 
-        .hero h1 {
-            font-size: 55px;
-            margin-bottom: 20px;
-        }
+.hero-content {
+    max-width: 650px;
+}
 
-        .hero h1 span {
-            color: #38bdf8;
-        }
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
 
-        .hero p {
-            font-size: 18px;
-            line-height: 1.7;
-            margin-bottom: 30px;
-        }
+.hero h1 span {
+    color: #ff2525;
+}
 
-        .btn {
-            display: inline-block;
-            background: #0284c7;
-            color: white;
-            padding: 14px 28px;
-            border-radius: 5px;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
-        }
+.hero p {
+    font-size: 18px;
+    color: #ddd;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
 
-        .btn:hover {
-            background: #0369a1;
-        }
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: #e50914;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+}
 
-        /* SERVICES */
+.btn:hover {
+    background: white;
+    color: #e50914;
+}
 
-        .section {
-            padding: 70px 8%;
-            text-align: center;
-        }
+/* SECTION */
 
-        .section h2 {
-            font-size: 35px;
-            margin-bottom: 15px;
-        }
+section {
+    padding: 75px 8%;
+}
 
-        .section-description {
-            color: #64748b;
-            margin-bottom: 40px;
-        }
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 45px;
+}
 
-        .services {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-        }
+.section-title span {
+    color: #ff2525;
+}
 
-        .service-card {
-            background: white;
-            padding: 35px 25px;
-            border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-            transition: 0.3s;
-        }
+/* SERVICES */
 
-        .service-card:hover {
-            transform: translateY(-8px);
-        }
+.services {
+    background: #181818;
+}
 
-        .service-card .icon {
-            font-size: 45px;
-            margin-bottom: 20px;
-        }
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
 
-        .service-card h3 {
-            margin-bottom: 15px;
-            font-size: 22px;
-        }
+.service-box {
+    background: #252525;
+    padding: 35px 25px;
+    border-radius: 10px;
+    border-bottom: 3px solid #e50914;
+    transition: 0.3s;
+}
 
-        .service-card p {
-            color: #64748b;
-            line-height: 1.6;
-        }
+.service-box:hover {
+    transform: translateY(-10px);
+    background: #303030;
+}
 
-        /* TRACKING */
+.service-box h3 {
+    color: #ff3333;
+    margin-bottom: 15px;
+}
 
-        .tracking {
-            background: #071a36;
-            color: white;
-            padding: 70px 8%;
-            text-align: center;
-        }
+.service-box p {
+    color: #ccc;
+    line-height: 1.6;
+}
 
-        .tracking h2 {
-            font-size: 35px;
-            margin-bottom: 15px;
-        }
+.icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
 
-        .tracking p {
-            color: #cbd5e1;
-            margin-bottom: 30px;
-        }
+/* ABOUT */
 
-        .tracking-form {
-            display: flex;
-            max-width: 600px;
-            margin: auto;
-            gap: 10px;
-        }
+.about {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
 
-        .tracking-form input {
-            flex: 1;
-            padding: 15px;
-            border-radius: 5px;
-            border: none;
-            font-size: 16px;
-        }
+.about-content {
+    flex: 1;
+    min-width: 280px;
+}
 
-        #trackingResult {
-            margin-top: 25px;
-            font-size: 17px;
-        }
+.about-content h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
 
-        /* BOOKING */
+.about-content h2 span {
+    color: #ff2525;
+}
 
-        .booking {
-            background: white;
-        }
+.about-content p {
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
 
-        .booking-form {
-            max-width: 700px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            text-align: left;
-        }
+.about-image {
+    flex: 1;
+    min-width: 280px;
+}
 
-        .form-group {
-            display: flex;
-            flex-direction: column;
-        }
+.about-image img {
+    width: 100%;
+    border-radius: 12px;
+    border: 3px solid #e50914;
+}
 
-        .form-group label {
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
+/* STATS */
 
-        .form-group input,
-        .form-group select {
-            padding: 13px;
-            border: 1px solid #cbd5e1;
-            border-radius: 5px;
-            font-size: 15px;
-        }
+.stats {
+    background: #e50914;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    text-align: center;
+    gap: 30px;
+}
 
-        .booking-form button {
-            grid-column: 1 / -1;
-        }
+.stat-box h2 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
 
-        #bookingResult {
-            margin-top: 20px;
-            color: #15803d;
-            font-weight: bold;
-        }
+.stat-box p {
+    font-size: 16px;
+}
 
-        /* FOOTER */
+/* CONTACT */
 
-        footer {
-            background: #071a36;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
+.contact {
+    background: #181818;
+    text-align: center;
+}
 
-        footer p {
-            color: #cbd5e1;
-        }
+.contact p {
+    color: #ccc;
+    margin-bottom: 25px;
+}
 
-        /* RESPONSIVE DESIGN */
+/* FOOTER */
 
-        @media (max-width: 768px) {
+footer {
+    background: #080808;
+    padding: 30px 8%;
+    text-align: center;
+    border-top: 2px solid #e50914;
+}
 
-            header {
-                flex-direction: column;
-                gap: 20px;
-            }
+footer p {
+    color: #aaa;
+    line-height: 1.8;
+}
 
-            nav a {
-                margin: 0 8px;
-                font-size: 13px;
-            }
+footer span {
+    color: #ff2525;
+}
 
-            .hero h1 {
-                font-size: 38px;
-            }
+/* MOBILE */
 
-            .services {
-                grid-template-columns: 1fr;
-            }
+@media(max-width: 768px) {
 
-            .tracking-form {
-                flex-direction: column;
-            }
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
 
-            .booking-form {
-                grid-template-columns: 1fr;
-            }
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
 
-            .booking-form button {
-                grid-column: auto;
-            }
-        }
+    nav a {
+        margin: 0;
+    }
 
-    </style>
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+}
+
+</style>
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+<!-- NAVBAR -->
 
-    <header>
+<header>
 
-        <div class="logo">OCEANX</div>
+    <div class="logo">OCEAN<span>X</span></div>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#services">Services</a>
-            <a href="#tracking">Tracking</a>
-            <a href="#booking">Booking</a>
-        </nav>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
 
-    </header>
+</header>
 
 
-    <!-- HERO SECTION -->
+<!-- HERO -->
 
-    <section class="hero" id="home">
+<div class="hero" id="home">
 
-        <div class="hero-content">
+    <div class="hero-content">
 
-            <h1>
-                Global Shipping<br>
-                <span>Made Simple.</span>
-            </h1>
+        <h1>
+            GLOBAL SHIPPING
+            <span>MADE SIMPLE</span>
+        </h1>
 
+        <p>
+            Connecting businesses across the world with
+            reliable container shipping, international logistics
+            and professional cargo transportation services.
+        </p>
+
+        <a href="#services" class="btn">Explore Services</a>
+
+    </div>
+
+</div>
+
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+    <h2 class="section-title">
+        OUR <span>SERVICES</span>
+    </h2>
+
+    <div class="service-container">
+
+        <div class="service-box">
+            <div class="icon">🚢</div>
+            <h3>Ocean Freight</h3>
             <p>
-                Your trusted partner for container export and import.
-                We connect businesses around the world with reliable
-                shipping and logistics solutions.
+                Reliable international sea transportation
+                for your import and export cargo.
             </p>
-
-            <a href="#booking" class="btn">
-                Book Your Shipment
-            </a>
-
         </div>
 
-    </section>
-
-
-    <!-- SERVICES SECTION -->
-
-    <section class="section" id="services">
-
-        <h2>Our Services</h2>
-
-        <p class="section-description">
-            Complete shipping solutions for your business.
-        </p>
-
-        <div class="services">
-
-            <div class="service-card">
-
-                <div class="icon">🚢</div>
-
-                <h3>Container Export</h3>
-
-                <p>
-                    Ship your goods from India to international
-                    destinations with reliable container services.
-                </p>
-
-            </div>
-
-
-            <div class="service-card">
-
-                <div class="icon">📦</div>
-
-                <h3>Container Import</h3>
-
-                <p>
-                    Import goods from international markets
-                    with efficient shipping and logistics support.
-                </p>
-
-            </div>
-
-
-            <div class="service-card">
-
-                <div class="icon">🚚</div>
-
-                <h3>Freight Logistics</h3>
-
-                <p>
-                    Get complete transportation solutions
-                    for your cargo from port to destination.
-                </p>
-
-            </div>
-
+        <div class="service-box">
+            <div class="icon">📦</div>
+            <h3>Container Shipping</h3>
+            <p>
+                Secure container transportation for
+                businesses around the world.
+            </p>
         </div>
 
-    </section>
+        <div class="service-box">
+            <div class="icon">✈️</div>
+            <h3>Air Freight</h3>
+            <p>
+                Fast cargo transportation solutions
+                for time-sensitive shipments.
+            </p>
+        </div>
+
+        <div class="service-box">
+            <div class="icon">🚛</div>
+            <h3>Land Transport</h3>
+            <p>
+                Efficient road transportation and
+                cargo delivery services.
+            </p>
+        </div>
+
+    </div>
+
+</section>
 
 
-    <!-- TRACKING SECTION -->
+<!-- ABOUT -->
 
-    <section class="tracking" id="tracking">
+<section class="about" id="about">
 
-        <h2>Track Your Shipment</h2>
+    <div class="about-content">
 
-        <p>
-            Enter your container tracking number below.
-        </p>
-
-        <form class="tracking-form" id="trackingForm">
-
-            <input
-                type="text"
-                id="trackingNumber"
-                placeholder="Enter Container Number"
-                required
-            >
-
-            <button type="submit" class="btn">
-                Track Shipment
-            </button>
-
-        </form>
-
-        <div id="trackingResult"></div>
-
-    </section>
-
-
-    <!-- BOOKING SECTION -->
-
-    <section class="section booking" id="booking">
-
-        <h2>Book Your Shipment</h2>
-
-        <p class="section-description">
-            Send us your shipment details to get started.
-        </p>
-
-        <form class="booking-form" id="bookingForm">
-
-            <div class="form-group">
-
-                <label for="customerName">Full Name</label>
-
-                <input
-                    type="text"
-                    id="customerName"
-                    placeholder="Enter your name"
-                    required
-                >
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="customerEmail">Email Address</label>
-
-                <input
-                    type="email"
-                    id="customerEmail"
-                    placeholder="Enter your email"
-                    required
-                >
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="shipmentType">Shipment Type</label>
-
-                <select id="shipmentType" required>
-
-                    <option value="">Select Shipment Type</option>
-
-                    <option value="Export">Export</option>
-
-                    <option value="Import">Import</option>
-
-                </select>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="containerType">Container Type</label>
-
-                <select id="containerType" required>
-
-                    <option value="">Select Container</option>
-
-                    <option value="20 Feet">20 Feet Container</option>
-
-                    <option value="40 Feet">40 Feet Container</option>
-
-                    <option value="40 Feet High Cube">
-                        40 Feet High Cube
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="origin">Origin</label>
-
-                <input
-                    type="text"
-                    id="origin"
-                    placeholder="Origin Port / City"
-                    required
-                >
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="destination">Destination</label>
-
-                <input
-                    type="text"
-                    id="destination"
-                    placeholder="Destination Port / City"
-                    required
-                >
-
-            </div>
-
-
-            <button type="submit" class="btn">
-                Submit Booking Request
-            </button>
-
-        </form>
-
-        <div id="bookingResult"></div>
-
-    </section>
-
-
-    <!-- FOOTER -->
-
-    <footer>
+        <h2>ABOUT <span>OCEANX</span></h2>
 
         <p>
-            © 2026 OceanX Shipping. All Rights Reserved.
+            OceanX is a modern shipping and logistics
+            company focused on connecting businesses
+            through global transportation networks.
         </p>
 
         <p>
-            Global Container Export & Import Services
+            We provide container shipping, import-export
+            solutions, ocean freight and logistics services
+            designed to support international trade.
         </p>
 
-    </footer>
+        <a href="#contact" class="btn">Contact Us</a>
+
+    </div>
+
+    <div class="about-image">
+
+        <img
+        src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=900"
+        alt="Shipping containers">
+
+    </div>
+
+</section>
 
 
-    <!-- JAVASCRIPT -->
+<!-- STATS -->
 
-    <script>
+<section class="stats">
 
-        // SHIPMENT TRACKING
+    <div class="stat-box">
+        <h2>50+</h2>
+        <p>Countries Connected</p>
+    </div>
 
-        document.getElementById("trackingForm")
-            .addEventListener("submit", function(event) {
+    <div class="stat-box">
+        <h2>1000+</h2>
+        <p>Shipments</p>
+    </div>
 
-                event.preventDefault();
+    <div class="stat-box">
+        <h2>200+</h2>
+        <p>Global Partners</p>
+    </div>
 
-                let trackingNumber = document
-                    .getElementById("trackingNumber")
-                    .value.trim();
+    <div class="stat-box">
+        <h2>24/7</h2>
+        <p>Customer Support</p>
+    </div>
 
-                let result = document
-                    .getElementById("trackingResult");
-
-                if (trackingNumber === "") {
-
-                    result.innerHTML =
-                        "Please enter a tracking number.";
-
-                    return;
-
-                }
-
-                result.innerHTML =
-                    "Tracking number: " + trackingNumber +
-                    "<br><br>" +
-                    "Demo website: Live shipment tracking is not connected.";
-
-            });
+</section>
 
 
-        // BOOKING FORM
+<!-- CONTACT -->
 
-        document.getElementById("bookingForm")
-            .addEventListener("submit", function(event) {
+<section class="contact" id="contact">
 
-                event.preventDefault();
+    <h2 class="section-title">
+        CONTACT <span>US</span>
+    </h2>
 
-                let name = document
-                    .getElementById("customerName")
-                    .value;
+    <p>
+        Need shipping or logistics assistance?
+        Get in touch with our team.
+    </p>
 
-                let shipmentType = document
-                    .getElementById("shipmentType")
-                    .value;
+    <a href="mailto:info@oceanx.com" class="btn">
+        Email Us
+    </a>
 
-                let containerType = document
-                    .getElementById("containerType")
-                    .value;
+</section>
 
-                let origin = document
-                    .getElementById("origin")
-                    .value;
 
-                let destination = document
-                    .getElementById("destination")
-                    .value;
+<!-- FOOTER -->
 
-                let result = document
-                    .getElementById("bookingResult");
+<footer>
 
-                result.innerHTML =
-                    "Thank you, " + name + "!<br>" +
-                    "Your " + shipmentType +
-                    " booking request for a " +
-                    containerType + " container has been received.<br>" +
-                    "Route: " + origin + " → " + destination +
-                    "<br><br>" +
-                    "This is a demo. Your booking has not been saved.";
+    <p>
+        © 2026 <span>OCEANX</span> Shipping Company.
+        All Rights Reserved.
+    </p>
 
-                this.reset();
+    <p>
+        Global Import | Export | Container Shipping
+    </p>
 
-            });
-
-    </script>
+</footer>
 
 </body>
-
 </html>
